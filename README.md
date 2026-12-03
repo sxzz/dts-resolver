@@ -6,13 +6,31 @@
 
 Resolves TypeScript declaration files for dependencies, powered by [oxc-resolver](https://oxc.rs/docs/guide/usage/resolver.html).
 
+> [!WARNING]
+> **This package is deprecated.** [oxc-resolver](https://github.com/oxc-project/oxc-resolver) now has a built-in declaration file resolver that follows TypeScript's resolution. Use `resolveDtsSync` from oxc-resolver (v11.25.0 or later) instead.
+
+## Migration
+
+```ts
+import { ResolverFactory } from 'oxc-resolver'
+
+const resolver = new ResolverFactory({
+  // optional, for `paths` and project references
+  tsconfig: { configFile: '/path/to/tsconfig.json', references: 'auto' },
+})
+
+// the first argument is the importing file
+resolver.resolveDtsSync('/path/to/src/index.ts', 'fast-glob').path
+// .../node_modules/fast-glob/out/index.d.ts
+```
+
 ## Install
 
 ```bash
 npm i dts-resolver
 ```
 
-## Usage
+## Usage (deprecated)
 
 ```ts
 import { createResolver } from 'dts-resolver'
